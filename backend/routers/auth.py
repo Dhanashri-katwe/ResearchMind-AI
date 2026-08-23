@@ -78,3 +78,10 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         "token_type": "bearer",
         "name": existing_user.name
     }
+
+from auth.auth_bearer import get_current_user
+
+
+@router.get("/me")
+def get_me(current_user=Depends(get_current_user)):
+    return current_user

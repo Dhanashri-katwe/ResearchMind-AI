@@ -2,13 +2,19 @@ from collections import Counter
 
 
 def analyze_trends(papers):
+    """
+    Analyze publication year trends from the current search results.
+    """
 
     years = []
 
     for paper in papers:
-        if paper.year:
-            years.append(str(paper.year))
+        year = paper.get("year")
+
+        if year:
+            years.append(str(year))
 
     trend = Counter(years)
 
+    # Return years sorted in ascending order
     return dict(sorted(trend.items()))

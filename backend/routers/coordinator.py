@@ -2,7 +2,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from database.database import get_db
+from auth.auth_bearer import get_current_user
+
 from coordinator.coordinator_agent import run_research_pipeline
+
 
 router = APIRouter(
     prefix="/research",
@@ -13,10 +16,20 @@ router = APIRouter(
 @router.post("/")
 def research(
     query: str,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
 
+    user_id = current_user["user_id"]
+
+    print("=" * 60)
+    print("RESEARCH REQUEST")
+    print("Query:", query)
+    print("Logged-in User ID:", user_id)
+    print("=" * 60)
+
     return run_research_pipeline(
-        db,
-        query
+        db=db,
+        query=query,
+        user_id=user_id
     )

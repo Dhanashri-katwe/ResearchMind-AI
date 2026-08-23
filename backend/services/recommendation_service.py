@@ -1,10 +1,7 @@
-from models.paper import Paper
 from agents.recommendation_agent import recommend_topics
 
 
-def get_recommendations(db):
-
-    papers = db.query(Paper).all()
+def get_recommendations(papers):
 
     recommendations = recommend_topics(papers)
 

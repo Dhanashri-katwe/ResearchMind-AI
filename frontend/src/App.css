@@ -17,7 +17,11 @@
   }
 }
 
-.hero {
+.hero{
+
+    animation:floatingHero 5s ease-in-out infinite;
+
+}
   position: relative;
 
   .base,

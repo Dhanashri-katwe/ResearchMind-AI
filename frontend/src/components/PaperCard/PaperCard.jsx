@@ -1,4 +1,10 @@
-function PaperCard({ paper }) {
+function PaperCard({
+  paper,
+  selected,
+  onCompareChange,
+  saved,
+  onSavePaper,
+}) {
   return (
     <div
       style={{
@@ -44,7 +50,9 @@ function PaperCard({ paper }) {
           color: "#CBD5E1",
         }}
       >
-        <span style={{ fontSize: "20px", marginRight: "10px" }}>👨‍💻</span>
+        <span style={{ fontSize: "20px", marginRight: "10px" }}>
+          👨‍💻
+        </span>
 
         <span>
           <strong style={{ color: "white" }}>Authors:</strong>{" "}
@@ -54,7 +62,7 @@ function PaperCard({ paper }) {
         </span>
       </div>
 
-      {/* Year */}
+      {/* Published */}
       <div
         style={{
           display: "flex",
@@ -63,10 +71,13 @@ function PaperCard({ paper }) {
           color: "#CBD5E1",
         }}
       >
-        <span style={{ fontSize: "18px", marginRight: "10px" }}>📅</span>
+        <span style={{ fontSize: "18px", marginRight: "10px" }}>
+          📅
+        </span>
 
         <span>
-          <strong style={{ color: "white" }}>Published:</strong> {paper.year}
+          <strong style={{ color: "white" }}>Published:</strong>{" "}
+          {paper.year}
         </span>
       </div>
 
@@ -84,7 +95,6 @@ function PaperCard({ paper }) {
           style={{
             color: "#60A5FA",
             marginBottom: "10px",
-            fontSize: "18px",
           }}
         >
           🤖 AI Summary
@@ -94,31 +104,85 @@ function PaperCard({ paper }) {
           style={{
             color: "#CBD5E1",
             lineHeight: "1.8",
-            fontSize: "16px",
           }}
         >
           {paper.summary}
         </p>
       </div>
 
-      {/* Button */}
-      <a
-        href={paper.url}
-        target="_blank"
-        rel="noreferrer"
+      {/* Compare */}
+      <div
         style={{
-          display: "inline-block",
-          padding: "12px 22px",
-          background: "#3B82F6",
-          color: "white",
-          textDecoration: "none",
-          borderRadius: "10px",
-          fontWeight: "600",
-          transition: "0.3s",
+          display: "flex",
+          alignItems: "center",
+          marginBottom: "25px",
         }}
       >
-        📖 Read Full Paper →
-      </a>
+        <input
+          type="checkbox"
+          checked={selected}
+          onChange={() => onCompareChange(paper)}
+          style={{
+            width: "18px",
+            height: "18px",
+            marginRight: "10px",
+            cursor: "pointer",
+          }}
+        />
+
+        <span>Compare this paper</span>
+      </div>
+
+      {/* Bottom Buttons */}
+      <div
+        style={{
+          display: "flex",
+          gap: "15px",
+          width: "100%",
+        }}
+      >
+        <button
+          onClick={() => onSavePaper(paper)}
+          style={{
+            flex: 1,
+            padding: "14px",
+            borderRadius: "12px",
+            border: "none",
+            cursor: "pointer",
+            fontSize: "16px",
+            fontWeight: "600",
+            transition: "0.3s",
+            background: saved ? "#EF4444" : "#334155",
+            color: "white",
+            boxShadow: saved
+              ? "0 0 18px rgba(239,68,68,0.35)"
+              : "0 0 12px rgba(59,130,246,0.15)",
+          }}
+        >
+          {saved ? "❤️ Saved" : "🤍 Save Paper"}
+        </button>
+
+        <a
+          href={paper.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            flex: 1,
+            padding: "14px",
+            borderRadius: "12px",
+            background: "#2563EB",
+            color: "white",
+            textDecoration: "none",
+            textAlign: "center",
+            fontSize: "16px",
+            fontWeight: "600",
+            boxShadow:
+              "0 0 15px rgba(37,99,235,0.35)",
+          }}
+        >
+          📖 Read Paper
+        </a>
+      </div>
     </div>
   );
 }

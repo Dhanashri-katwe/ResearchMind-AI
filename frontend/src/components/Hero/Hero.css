@@ -1,0 +1,1038 @@
+/* =========================================================
+   HERO PAGE
+   ========================================================= */
+
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(59, 130, 246, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(139, 92, 246, 0.15),
+      transparent 30%
+    ),
+    #020617;
+}
+
+
+/* =========================================================
+   HERO CONTENT ANIMATION
+   ========================================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+
+  text-align: center;
+  max-width: 900px;
+  width: 90%;
+
+  animation: heroAppear 1s ease forwards;
+}
+
+
+@keyframes heroAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =========================================================
+   FLOATING BACKGROUND GLOWS
+   ========================================================= */
+
+.hero-glow-one,
+.hero-glow-two {
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(120px);
+
+  animation: glowFloat 8s ease-in-out infinite;
+}
+
+
+.hero-glow-one {
+
+  width: 420px;
+  height: 420px;
+
+  background: rgba(59, 130, 246, 0.18);
+
+  top: -120px;
+  left: -120px;
+}
+
+
+.hero-glow-two {
+
+  width: 380px;
+  height: 380px;
+
+  background: rgba(139, 92, 246, 0.16);
+
+  right: -100px;
+  bottom: -100px;
+
+  animation-delay: 2s;
+}
+
+
+@keyframes glowFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(35px, -25px) scale(1.12);
+  }
+
+}
+
+
+/* =========================================================
+   RESEARCH RESULTS SECTION
+   ========================================================= */
+
+.research-results {
+
+  position: relative;
+
+  min-height: 100vh;
+
+  padding: 100px 7% 140px;
+
+  background:
+
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(37, 99, 235, 0.10),
+      transparent 28%
+    ),
+
+    radial-gradient(
+      circle at 90% 70%,
+      rgba(124, 58, 237, 0.08),
+      transparent 30%
+    ),
+
+    #020617;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   FLOATING RESULT BACKGROUND ELEMENTS
+   ========================================================= */
+
+.research-results::before {
+
+  content: "📄";
+
+  position: absolute;
+
+  font-size: 90px;
+
+  opacity: 0.035;
+
+  top: 12%;
+  left: 5%;
+
+  animation: floatingPaper 9s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+.research-results::after {
+
+  content: "📚";
+
+  position: absolute;
+
+  font-size: 100px;
+
+  opacity: 0.035;
+
+  right: 5%;
+  bottom: 12%;
+
+  animation: floatingPaper 11s ease-in-out infinite reverse;
+
+  pointer-events: none;
+}
+
+
+@keyframes floatingPaper {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-35px) rotate(5deg);
+  }
+
+}
+
+
+/* =========================================================
+   RESULTS CONTAINER
+   ========================================================= */
+
+.results-container {
+
+  max-width: 1000px;
+
+  margin: 0 auto;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   RESULTS HEADER
+   ========================================================= */
+
+.results-header {
+
+  margin-bottom: 50px;
+
+  animation: resultsHeaderAppear 0.9s ease forwards;
+}
+
+
+@keyframes resultsHeaderAppear {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(30px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+  }
+
+}
+
+
+.results-title {
+
+  color: white;
+
+  font-size: clamp(
+    32px,
+    5vw,
+    48px
+  );
+
+  font-weight: 800;
+
+  margin: 0 0 15px;
+
+  letter-spacing: -1px;
+}
+
+
+.results-query {
+
+  color: #94a3b8;
+
+  font-size: 18px;
+
+  margin: 0 0 8px;
+}
+
+
+.results-query strong {
+
+  color: #60a5fa;
+}
+
+
+.results-count {
+
+  color: #64748b;
+
+  font-size: 16px;
+
+  margin: 0;
+}
+
+
+.results-count strong {
+
+  color: white;
+}
+
+
+/* =========================================================
+   PAPERS LIST
+   ========================================================= */
+
+.papers-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 28px;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   INDIVIDUAL PAPER WRAPPER
+   ========================================================= */
+
+.paper-result {
+
+  width: 100%;
+
+  opacity: 0;
+
+  animation:
+    paperSlideIn 0.8s
+    cubic-bezier(
+      0.22,
+      1,
+      0.36,
+      1
+    )
+    forwards;
+
+  animation-delay:
+    calc(var(--paper-index) * 0.12s);
+}
+
+
+/* Alternate direction */
+
+.paper-result:nth-child(odd) {
+
+  --slide-direction: -70px;
+
+}
+
+
+.paper-result:nth-child(even) {
+
+  --slide-direction: 70px;
+
+}
+
+
+@keyframes paperSlideIn {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateX(var(--slide-direction))
+      translateY(20px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateX(0)
+      translateY(0);
+
+  }
+
+}
+
+
+/* =========================================================
+   PAPER HOVER
+   ========================================================= */
+
+.paper-result {
+
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+
+.paper-result:hover {
+
+  transform:
+    translateY(-5px)
+    scale(1.005);
+
+  filter:
+    drop-shadow(
+      0 20px 40px
+      rgba(0, 0, 0, 0.28)
+    );
+}
+
+
+/* =========================================================
+   NO RESULTS
+   ========================================================= */
+
+.no-results {
+
+  text-align: center;
+
+  padding: 90px 20px;
+
+  color: #94a3b8;
+
+  animation:
+    resultsHeaderAppear
+    0.8s
+    ease
+    forwards;
+}
+
+
+.no-results h3 {
+
+  color: white;
+
+  font-size: 28px;
+
+  margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   COMPARE BUTTON AREA
+   ========================================================= */
+
+.compare-area {
+
+  display: flex;
+
+  justify-content: center;
+
+  margin-top: 50px;
+
+  animation:
+    resultsHeaderAppear
+    0.8s
+    ease
+    forwards;
+}
+
+
+.compare-button {
+
+  padding: 16px 30px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #6366f1
+    );
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px
+    rgba(37, 99, 235, 0.25);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.compare-button:hover {
+
+  transform:
+    translateY(-4px);
+
+  box-shadow:
+    0 16px 40px
+    rgba(99, 102, 241, 0.35);
+}
+
+
+/* =========================================================
+   EXTRA RESULT SECTIONS
+   ========================================================= */
+
+.result-extra-section {
+
+  margin-top: 80px;
+
+  opacity: 0;
+
+  animation:
+    extraSectionAppear
+    0.9s
+    ease
+    forwards;
+
+  animation-delay: 0.5s;
+}
+
+
+@keyframes extraSectionAppear {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(45px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .research-results {
+
+    padding:
+      70px 20px 100px;
+
+  }
+
+  .results-title {
+
+    font-size: 34px;
+
+  }
+
+  .results-query {
+
+    font-size: 16px;
+
+  }
+
+  .papers-list {
+
+    gap: 20px;
+
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+
+  }
+
+}
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+.hero-section {
+  min-height: 100vh;
+  width: 100%;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  padding: 120px 30px 80px;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(59, 130, 246, 0.18),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(139, 92, 246, 0.15),
+      transparent 32%
+    ),
+    #020617;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.hero-content {
+  position: relative;
+
+  z-index: 10;
+
+  width: 100%;
+  max-width: 950px;
+
+  margin: 0 auto;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  animation: heroAppear 1s ease-out forwards;
+}
+
+
+@keyframes heroAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =========================================================
+   HERO GLOWS
+   ========================================================= */
+
+.hero-glow-one,
+.hero-glow-two {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(120px);
+
+  z-index: 0;
+
+  animation:
+    glowFloat 8s ease-in-out infinite;
+}
+
+
+.hero-glow-one {
+
+  width: 420px;
+  height: 420px;
+
+  background:
+    rgba(59, 130, 246, 0.20);
+
+  top: -150px;
+  left: -150px;
+}
+
+
+.hero-glow-two {
+
+  width: 400px;
+  height: 400px;
+
+  background:
+    rgba(139, 92, 246, 0.18);
+
+  right: -130px;
+  bottom: -130px;
+
+  animation-delay: 2s;
+}
+
+
+@keyframes glowFloat {
+
+  0%,
+  100% {
+    transform:
+      translate(0, 0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(30px, -25px)
+      scale(1.08);
+  }
+
+}
+
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.hero-content h1 {
+
+  font-size:
+    clamp(48px, 6vw, 78px);
+
+  line-height: 1.08;
+
+  margin: 20px 0 0;
+
+  color: white;
+
+  font-weight: 800;
+
+  letter-spacing: -2px;
+}
+
+
+.hero-content h4 {
+
+  font-size: 15px;
+
+  margin: 0 0 20px;
+
+  letter-spacing: 4px;
+
+  color: #60a5fa;
+}
+
+
+.hero-content > p {
+
+  max-width: 850px;
+
+  margin:
+    30px auto 0;
+
+  color: #94a3b8;
+
+  font-size:
+    clamp(17px, 2vw, 21px);
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SEARCH BOX
+   ========================================================= */
+
+.hero-content input {
+
+  display: block;
+
+  width: 650px;
+
+  max-width: 100%;
+
+  margin:
+    42px auto 0;
+
+  box-sizing: border-box;
+
+  padding:
+    18px 22px;
+
+  border-radius: 18px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.15);
+
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  color: white;
+
+  font-size: 18px;
+
+  outline: none;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+
+.hero-content input:focus {
+
+  border-color:
+    rgba(96, 165, 250, 0.7);
+
+  background:
+    rgba(255, 255, 255, 0.07);
+
+  box-shadow:
+    0 0 0 4px
+    rgba(59, 130, 246, 0.10);
+}
+
+
+.hero-content input::placeholder {
+
+  color: #64748b;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+   ========================================================= */
+
+.hero-content button {
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.hero-content button:hover {
+
+  transform:
+    translateY(-3px);
+}
+
+
+.hero-content button:first-child:hover {
+
+  box-shadow:
+    0 12px 30px
+    rgba(59, 130, 246, 0.30);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero-section {
+
+    padding:
+      110px 20px 70px;
+
+  }
+
+  .hero-content h1 {
+
+    font-size:
+      clamp(42px, 11vw, 60px);
+
+    letter-spacing:
+      -1px;
+
+  }
+
+  .hero-content > p {
+
+    font-size: 17px;
+
+  }
+
+  .hero-glow-one {
+
+    width: 280px;
+    height: 280px;
+
+  }
+
+  .hero-glow-two {
+
+    width: 260px;
+    height: 260px;
+
+  }
+
+}
+/* =========================================================
+   PAPERS LIST
+   One paper per row
+   ========================================================= */
+
+.papers-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+
+/* Every paper takes the full row */
+
+.papers-list > * {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAPER ENTRANCE ANIMATIONS
+   ========================================================= */
+
+.papers-list > *:nth-child(odd) {
+  animation: paperFromLeft 0.8s ease both;
+}
+
+.papers-list > *:nth-child(even) {
+  animation: paperFromRight 0.8s ease both;
+}
+
+
+/* Animation delays */
+
+.papers-list > *:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.papers-list > *:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.papers-list > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.papers-list > *:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.papers-list > *:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.papers-list > *:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.papers-list > *:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.papers-list > *:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+.papers-list > *:nth-child(9) {
+  animation-delay: 0.9s;
+}
+
+.papers-list > *:nth-child(10) {
+  animation-delay: 1s;
+}
+
+
+/* =========================================================
+   LEFT ANIMATION
+   ========================================================= */
+
+@keyframes paperFromLeft {
+
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+
+/* =========================================================
+   RIGHT ANIMATION
+   ========================================================= */
+
+@keyframes paperFromRight {
+
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}

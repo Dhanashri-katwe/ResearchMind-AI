@@ -9,20 +9,26 @@ from services.paper_queries import (
     delete_paper,
 )
 
+from services.paper_search import search_online_papers
+
+# Create router FIRST
 router = APIRouter(
     prefix="/papers",
     tags=["Paper Management"]
 )
 
+# THEN define routes
+
+@router.get("/online/search")
+def online_search(query: str):
+    return search_online_papers(query)
+
 
 @router.get("/")
-def all_papers(
-    db: Session = Depends(get_db)
-):
-
+def all_papers(db: Session = Depends(get_db)):
     return get_all_papers(db)
 
-
+# ...rest of your routes...
 @router.get("/{paper_id}")
 def paper_details(
     paper_id: int,

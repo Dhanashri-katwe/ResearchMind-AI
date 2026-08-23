@@ -1,38 +1,108 @@
-from models.paper import Paper
+from utils.llm import generate
+import json
 
 
-def compare_papers(db, paper1_id, paper2_id):
+def compare_papers(paper1, paper2):
 
-    paper1 = db.query(Paper).filter(Paper.id == paper1_id).first()
-    paper2 = db.query(Paper).filter(Paper.id == paper2_id).first()
+    prompt = f"""
+You are an expert research scientist.
 
-    if not paper1 or not paper2:
-        return None
+Compare the following two research papers.
 
-    newer = (
-        paper1.title
-        if paper1.year > paper2.year
-        else paper2.title
-    )
+Paper 1
 
-    return {
+Title:
+{paper1["title"]}
 
-        "paper1": {
-            "title": paper1.title,
-            "authors": paper1.authors,
-            "year": paper1.year,
-        },
+Abstract:
+{paper1["abstract"]}
 
-        "paper2": {
-            "title": paper2.title,
-            "authors": paper2.authors,
-            "year": paper2.year,
-        },
+Summary:
+{paper1["summary"]}
 
-        "comparison": {
-            "same_year": paper1.year == paper2.year,
-            "newer_paper": newer,
-            "same_authors": paper1.authors == paper2.authors,
-            "title_similarity": paper1.title[:30] == paper2.title[:30]
+
+Paper 2
+
+Title:
+{paper2["title"]}
+
+Abstract:
+{paper2["abstract"]}
+
+Summary:
+{paper2["summary"]}
+
+
+Return ONLY a valid JSON object.
+
+Do NOT use Markdown.
+Do NOT wrap the JSON inside ```json.
+Do NOT add explanations.
+
+Return JSON in this exact format:
+
+{{
+    "objective": {{
+        "paper1": "...",
+        "paper2": "..."
+    }},
+    "methodology": {{
+        "paper1": "...",
+        "paper2": "..."
+    }},
+    "strengths": {{
+        "paper1": "...",
+        "paper2": "..."
+    }},
+    "limitations": {{
+        "paper1": "...",
+        "paper2": "..."
+    }},
+    "novelty": {{
+        "paper1": "...",
+        "paper2": "..."
+    }},
+    "best_use_case": {{
+        "paper1": "...",
+        "paper2": "..."
+    }},
+    "similarity_score": 85,
+    "recommended_paper": "Paper 1",
+    "overall_verdict": "..."
+}}
+"""
+
+    response = generate(prompt)
+
+    response = response.strip()
+
+    if response.startswith("```json"):
+        response = response.replace("```json", "", 1)
+
+    if response.startswith("```"):
+        response = response.replace("```", "", 1)
+
+    if response.endswith("```"):
+        response = response[:-3]
+
+    response = response.strip()
+
+    try:
+
+        result = json.loads(response)
+
+        result["paper1_title"] = paper1["title"]
+        result["paper2_title"] = paper2["title"]
+
+        return result
+
+    except Exception as e:
+
+        print("JSON Parse Error:", e)
+        print(response)
+
+        return {
+            "paper1_title": paper1["title"],
+            "paper2_title": paper2["title"],
+            "overall_verdict": "Failed to parse AI response."
         }
-    }

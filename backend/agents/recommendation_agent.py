@@ -1,41 +1,48 @@
-from collections import Counter
+from utils.llm import generate
 
 
 def recommend_topics(papers):
 
-    words = []
+    context = ""
 
-    for paper in papers:
+    for paper in papers[:8]:
+        context += f"""
+Title: {paper.get('title', '')}
 
-        title = paper.title.lower()
+Abstract:
+{paper.get('abstract', '')}
 
-        for word in title.split():
+"""
 
-            word = word.strip(".,:;!?()[]")
+    prompt = f"""
+You are an AI research assistant.
 
-            if len(word) > 3:
-                words.append(word)
+Read the following research paper titles and abstracts.
 
-    stop_words = {
-        "using",
-        "with",
-        "from",
-        "into",
-        "over",
-        "under",
-        "study",
-        "based",
-        "towards",
-        "analysis",
-        "research",
-        "paper",
-        "approach"
-    }
+Identify the 10 most relevant research topics.
 
-    words = [w for w in words if w not in stop_words]
+Rules:
+- Return only research topics.
+- One topic per line.
+- 2 to 5 words per topic.
+- No numbering.
+- No explanations.
+- Remove duplicates.
+- Do not include author names, universities, conference names, datasets, countries, or numbers.
 
-    common = Counter(words).most_common(10)
+Research Papers:
 
-    return [
-        word for word, count in common
-    ]
+{context}
+"""
+
+    result = generate(prompt)
+
+    topics = []
+
+    for line in result.split("\n"):
+        topic = line.strip("-• ").strip()
+
+        if topic and topic not in topics:
+            topics.append(topic)
+
+    return topics[:10]

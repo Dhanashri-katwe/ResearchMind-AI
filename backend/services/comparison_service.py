@@ -1,10 +1,8 @@
 from agents.compare_agent import compare_papers
 
 
-def compare(db, paper1_id, paper2_id):
-
+def compare(paper1, paper2):
     return compare_papers(
-        db,
-        paper1_id,
-        paper2_id
+        paper1,
+        paper2
     )

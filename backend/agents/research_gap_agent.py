@@ -1,44 +1,65 @@
-from sklearn.feature_extraction.text import TfidfVectorizer
-from collections import Counter
+import json
+from utils.llm import generate
 
 
 def identify_research_gap(papers):
+    """
+    Generate AI-powered research gap analysis using Gemini.
+    """
 
-    abstracts = [
-        paper.abstract
-        for paper in papers
-        if paper.abstract
-    ]
-
-    if len(abstracts) == 0:
+    if not papers:
         return {
-            "message": "No abstracts available."
+            "current_research": "No papers available.",
+            "research_gap": "No research gap available.",
+            "future_scope": "No future scope available."
         }
 
-    vectorizer = TfidfVectorizer(
-        stop_words="english",
-        max_features=20
-    )
+    context = ""
 
-    matrix = vectorizer.fit_transform(abstracts)
+    for i, paper in enumerate(papers[:8], start=1):
+        context += f"""
+Paper {i}
 
-    words = vectorizer.get_feature_names_out()
+Title:
+{paper.get("title", "")}
 
-    scores = matrix.sum(axis=0).A1
+Abstract:
+{paper.get("abstract", "")}
 
-    ranked = sorted(
-        zip(words, scores),
-        key=lambda x: x[1],
-        reverse=True
-    )
+"""
 
-    top_keywords = [
-        word
-        for word, score in ranked[:10]
-    ]
+    prompt = f"""
+You are an expert research scientist.
 
-    return {
-        "top_keywords": top_keywords,
-        "research_gap":
-            "These keywords dominate the literature. Less represented topics may indicate future research opportunities."
-    }
+Analyze the following research papers.
+
+Return ONLY valid JSON.
+
+Example:
+
+{{
+    "current_research":"...",
+    "research_gap":"...",
+    "future_scope":"..."
+}}
+
+Do not return markdown.
+Do not wrap the JSON inside ```.
+
+Research Papers:
+
+{context}
+"""
+
+    response = generate(prompt)
+
+    try:
+        result = json.loads(response)
+        return result
+
+    except Exception:
+        return {
+            "current_research": "",
+            "research_gap": response,
+            "future_scope": ""
+        }
